@@ -1,0 +1,1 @@
+ALTER TYPE public.consultation_status_enum ADD VALUE 'transcribed'; 

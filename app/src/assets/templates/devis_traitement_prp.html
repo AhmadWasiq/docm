@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Devis Traitement PRP</title>
+    <style>
+        body { font-family: sans-serif; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        .total { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Devis Traitement PRP</h1>
+    <p>Date: [documentDate]</p>
+    <p>Patient: [patientFirstName] [patientLastName]</p>
+    <p>Adresse: [patientAddress]</p>
+
+    <h2>Description du traitement</h2>
+    <p>[interventionDescription]</p>
+
+    <h2>Détails des coûts</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Montant</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Coût du traitement PRP (par séance)</td>
+                <td>[prpSessionFee]</td>
+            </tr>
+            <tr>
+                <td>Nombre de séances recommandées</td>
+                <td>[recommendedPrpSessions]</td>
+            </tr>
+            <tr class="total">
+                <td>Total estimé</td>
+                <td>[totalAmount]</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>Date prévue de la première séance: [interventionDate]</p>
+    <p>Ce devis est valable jusqu'au: [validityDate]</p>
+</body>
+</html> 

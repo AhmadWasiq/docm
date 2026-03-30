@@ -1,0 +1,522 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Professional blue theme */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11.2%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 203 100% 33%; /* sky-700-ish */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 199 90% 48%; /* sky-500-ish */
+    --secondary-foreground: 210 40% 98%;
+    --accent: 203 100% 33%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72.2% 50.6%;
+    --destructive-foreground: 210 40% 98%;
+    --muted: 210 40% 98%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 203 100% 33%;
+    --radius: 0.5rem;
+    --sidebar-background: 203 100% 33%;
+    --sidebar-foreground: 210 40% 98%;
+  }
+
+  .dark {
+    /* Blue theme dark mode */
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 203 100% 33%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222.2 84% 4.9%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72.2% 50.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 203 100% 33%;
+    --sidebar-background: 203 100% 33%;
+    --sidebar-foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow: hidden;
+  }
+
+  /* Ensure the app uses a single scroll container in Layout */
+  html, body, #root {
+    height: 100%;
+  }
+
+  /* Add default line-height for paragraphs */
+  p { @apply leading-relaxed; }
+  h1 { @apply text-3xl font-semibold tracking-tight; }
+  h2 { @apply text-2xl font-semibold tracking-tight; }
+  h3 { @apply text-xl font-semibold; }
+  h4 { @apply text-lg font-medium; }
+}
+
+@layer components {
+  /* Components using semantic vars */
+  .medical-card {
+    @apply bg-card rounded-lg shadow-md p-4 border border-border hover:shadow-lg transition-all duration-300;
+  }
+
+  .stat-card {
+    @apply rounded-lg p-5 flex flex-col justify-between shadow-md hover:shadow-lg transition-all duration-300;
+  }
+
+  .page-title {
+    @apply text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-4 md:mb-6 tracking-tight mt-2 md:mt-4;
+  }
+
+  .page-container {
+    @apply w-full max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 md:px-8 md:py-10;
+  }
+
+  .glass {
+    @apply bg-card/80 backdrop-blur-md border border-border/30 shadow-lg rounded-2xl;
+  }
+
+  
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    @apply transform -translate-y-0.5 shadow-primary;
+  }
+
+  /* Make form inputs more touch-friendly on mobile */
+  .rjsf-mobile-friendly input[type="text"],
+  .rjsf-mobile-friendly input[type="email"],
+  .rjsf-mobile-friendly input[type="tel"],
+  .rjsf-mobile-friendly input[type="number"],
+  .rjsf-mobile-friendly input[type="date"],
+  .rjsf-mobile-friendly textarea,
+  .rjsf-mobile-friendly select {
+    @apply py-2.5 px-3 min-h-[44px] text-base rounded-md;
+    touch-action: manipulation;
+  }
+
+  /* Improve checkboxes and radio buttons for touch */
+  .rjsf-mobile-friendly input[type="checkbox"],
+  .rjsf-mobile-friendly input[type="radio"] {
+    @apply min-w-[22px] min-h-[22px] mr-2;
+  }
+
+  /* Adjust label spacing for better readability */
+  .rjsf-mobile-friendly label {
+    @apply text-sm sm:text-base font-medium mb-1.5;
+  }
+
+  /* Add more spacing between form fields */
+  .rjsf-mobile-friendly .form-group {
+    @apply mb-5;
+  }
+
+  /* Ensure buttons are adequately sized for touch */
+  .rjsf-mobile-friendly button {
+    @apply min-h-[44px];
+  }
+
+  /* Adjust error messages */
+  .rjsf-mobile-friendly .error-detail {
+    @apply text-xs sm:text-sm mt-1 text-destructive;
+  }
+}
+
+/* Scrollbar using vars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted/50 rounded-lg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-secondary to-primary rounded-lg border-2 border-muted/50;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gradient-to-b from-secondary/90 to-primary/90;
+}
+
+/* Loading indicator */
+.loading-api {
+  @apply cursor-progress relative;
+}
+
+.loading-api::after {
+  content: '';
+  @apply fixed top-0 left-0 h-1 bg-gradient-to-r from-secondary via-primary to-accent bg-[length:300%_300%] z-50 animate-loading-progress;
+}
+
+@keyframes loading-progress {
+  0% { background-position: 0% 50%; width: 0%; }
+  50% { background-position: 100% 50%; width: 75%; }
+  100% { background-position: 0% 50%; width: 100%; }
+}
+
+/* Focus ring */
+:focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2; }
+/* Selection */
+::selection { background: hsl(var(--primary) / 0.16); color: hsl(var(--foreground)); }
+
+/* Shadow tokens */
+.shadow-soft { box-shadow: 0 4px 12px hsl(var(--foreground) / 0.05); }
+.shadow-elevated { box-shadow: 0 8px 24px hsl(var(--foreground) / 0.08); }
+
+/* Other animations */
+.fade-in { @apply animate-fadeIn; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.animate-blink { animation: blink 1s infinite; }
+
+/* Pattern background */
+.pattern-bg {
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, hsl(var(--secondary) / 0.10), transparent 60%),
+    radial-gradient(1000px 500px at 95% -10%, hsl(var(--accent) / 0.10), transparent 60%),
+    radial-gradient(800px 400px at 50% -20%, hsl(var(--primary) / 0.08), transparent 60%);
+  background-attachment: fixed;
+}
+
+.dark .pattern-bg {
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, hsl(var(--secondary) / 0.14), transparent 60%),
+    radial-gradient(1000px 500px at 95% -10%, hsl(var(--accent) / 0.14), transparent 60%),
+    radial-gradient(800px 400px at 50% -20%, hsl(var(--primary) / 0.12), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Signature pad touch improvements */
+.touch-manipulation {
+  touch-action: manipulation;
+}
+
+/* Prevent scrolling while signing */
+.touch-none {
+  touch-action: none;
+}
+
+/* Improve input readability and responsive behavior */
+@media (max-width: 640px) {
+  input, select, textarea {
+    font-size: 16px !important; /* Prevents iOS zoom on focus */
+  }
+  
+  .prose {
+    font-size: 0.9rem;
+  }
+  
+  .prose h1, .prose h2, .prose h3 {
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+  }
+
+  /* Ensure tables scroll horizontally on small screens */
+  .table-responsive {
+    overflow-x: auto;
+  }
+}
+
+/* Medium screens responsive improvements */
+@media (min-width: 640px) and (max-width: 1024px) {
+  .container {
+    @apply px-4;
+  }
+  
+  /* Ensure proper spacing for medium screens */
+  .grid-responsive {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+/* Large screens optimizations */
+@media (min-width: 1024px) {
+  .container {
+    @apply px-6;
+  }
+  
+  .grid-responsive {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+}
+
+/* PDF Placeholder Editor Cross-Browser Improvements */
+.pdf-editor-container {
+  /* Ensure consistent canvas rendering */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+.pdf-canvas {
+  /* Prevent text selection and improve touch interactions */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  
+  /* Improve rendering quality */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  
+  /* Prevent context menu on right-click */
+  -webkit-context-menu: none;
+  context-menu: none;
+}
+
+.pdf-placeholder-overlay {
+  /* Ensure proper layering and smooth interactions */
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.pdf-selection-rect {
+  /* Smooth selection rectangle animations */
+  transition: all 0.1s ease-out;
+  will-change: width, height, left, top;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  
+  /* Improve visibility on different backgrounds */
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.8), 
+              0 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+.pdf-placeholder-field {
+  /* Smooth hover and selection states */
+  transition: all 0.2s ease-in-out;
+  will-change: transform, box-shadow;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  
+  /* Better visibility */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1),
+              0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.pdf-placeholder-field:hover {
+  transform: translateZ(0) scale(1.02);
+  -webkit-transform: translateZ(0) scale(1.02);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1),
+              0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* Cross-browser drag and drop improvements */
+.pdf-drag-active {
+  cursor: crosshair !important;
+  -webkit-cursor: crosshair !important;
+}
+
+.pdf-drag-disabled {
+  pointer-events: none;
+  -webkit-pointer-events: none;
+}
+
+/* Backdrop blur fallback for older browsers */
+.modal-backdrop-enhanced {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Fallback for browsers that don't support backdrop-filter */
+@supports not (backdrop-filter: blur(8px)) {
+  .modal-backdrop-enhanced {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+  }
+}
+
+/* Safari-specific fixes */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  .pdf-canvas {
+    /* Better Safari rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  .pdf-selection-rect {
+    /* Safari animation optimization */
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+}
+
+/* Firefox-specific optimizations */
+@-moz-document url-prefix() {
+  .pdf-canvas {
+    image-rendering: -moz-crisp-edges;
+  }
+}
+
+/* High DPI display improvements */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .pdf-canvas {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .pdf-placeholder-field {
+    /* Larger touch targets on mobile */
+    min-width: 44px;
+    min-height: 44px;
+  }
+  
+  .pdf-selection-rect {
+    /* More visible selection on touch devices */
+    border-width: 3px;
+  }
+  
+  /* Improve touch responsiveness */
+  .pdf-editor-container {
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .pdf-placeholder-field,
+  .pdf-selection-rect {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Anti-blinking optimizations for dialog and modal components */
+[role="dialog"],
+.pdf-editor-no-hover,
+.dialog-content {
+  /* GPU acceleration to prevent repaints */
+  will-change: auto;
+  backface-visibility: hidden;
+
+  /* Contain layout changes to prevent cascade re-renders */
+  contain: layout style paint;
+
+  /* Prevent flicker during re-renders */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure dialog overlay is properly positioned */
+[data-radix-popper-content-wrapper] {
+  z-index: 50 !important;
+}
+
+/* Dialog overlay should cover entire screen */
+[data-radix-dialog-overlay] {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 50 !important;
+  background-color: rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Dialog content positioning */
+[data-radix-dialog-content] {
+  position: fixed !important;
+  z-index: 51 !important;
+}
+
+/* PDF Editor specific dialog styling */
+.pdf-editor-dialog [data-radix-dialog-content] {
+  max-width: 90vw !important;
+  width: 90vw !important;
+  height: 90vh !important;
+  max-height: 90vh !important;
+}
+
+/* Prevent dialog portal from interfering with mouse events */
+[data-radix-portal] {
+  /* Ensure portal doesn't capture mouse events outside dialog */
+  pointer-events: none;
+}
+
+[data-radix-portal] [data-radix-dialog-overlay],
+[data-radix-portal] [data-radix-dialog-content] {
+  /* Re-enable pointer events for dialog elements */
+  pointer-events: auto;
+}
+
+/* PDF Editor Modal specific styling */
+.pdf-editor-modal {
+  /* Ensure modal content allows normal interactions */
+  pointer-events: auto;
+}
+
+.pdf-editor-modal canvas,
+.pdf-editor-modal .pdf-field-overlay,
+.pdf-editor-modal .pdf-selection-area {
+  /* Ensure PDF editor elements can receive mouse events */
+  pointer-events: auto !important;
+}
+
+.pdf-editor-modal input,
+.pdf-editor-modal textarea,
+.pdf-editor-modal button,
+.pdf-editor-modal [contenteditable] {
+  /* Ensure interactive elements work normally */
+  -webkit-user-select: auto;
+  -moz-user-select: auto;
+  user-select: auto;
+  pointer-events: auto;
+}
+
+/* Prevent mouse events from causing unnecessary re-renders */
+.pdf-editor-no-hover * {
+  pointer-events: auto;
+}
+
+/* Optimize canvas rendering */
+canvas {
+  /* Prevent canvas from causing layout shifts */
+  contain: layout;
+  /* GPU acceleration for smooth rendering */
+  will-change: auto;
+  transform: translateZ(0);
+}
+

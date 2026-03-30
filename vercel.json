@@ -1,0 +1,20 @@
+{
+  "buildCommand": "cd app && node src/lib/vercel-env.js && npm install && npm run build",
+  "outputDirectory": "app/dist",
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "functions": {
+    "api/generate-pdf/index.js": {
+      "memory": 1024,
+      "maxDuration": 30
+    },
+    "api/incoming-call.js": {
+      "memory": 512
+    },
+    "api/media-stream.js": {
+      "memory": 512
+    }
+  }
+} 

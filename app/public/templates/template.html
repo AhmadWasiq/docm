@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devis Concernant un Acte Médical</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      padding: 0;
+      background: #f9f9f9;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 20px;
+      border: 1px solid #ddd;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+    }
+    header, footer {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin: 20px 0;
+    }
+    h2 {
+      margin-top: 30px;
+    }
+    .field {
+      margin-bottom: 10px;
+    }
+    .field span {
+      font-weight: bold;
+    }
+    .signature {
+      margin-top: 40px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p>
+        58 Boulevard Émile Augier<br>
+        75116 Paris
+      </p>
+      <p>
+        01 53 700 800<br>
+        contact@the-clinic.fr
+      </p>
+    </header>
+
+    <h1>DEVIS CONCERNANT UN ACTE MÉDICAL</h1>
+    <p style="text-align: center; font-style: italic;">
+      (établi conformément à l'arrêté du 17/10/1996 et du 15/04/1997 relatif à la publicité des prix)
+    </p>
+    <p style="text-align: center; font-weight: bold;">Ce devis est valable 3 mois</p>
+
+    <h2>1. NATURE DE L'INTERVENTION</h2>
+    <h2>2. AU BENEFICE DE</h2>
+    <h2>3. Pour THE CLINIC</h2>
+
+    <h2>4. LA GREFFE DE CHEVEUX</h2>
+    <p>
+      sera réalisée par le Docteur MONTONERI Sébastiano et son équipe inscrite au Conseil Départemental de l'ordre des Médecins, 
+      sous le numéro 75 / 1939190 et dont la responsabilité professionnelle est garantie par une assurance.
+    </p>
+
+    <h2>5. COUT DES PRESTATIONS</h2>
+    <p>
+      J'ai bien reçu le présent devis. "devis reçu avant acceptation de la prestation".
+    </p>
+
+    <footer>
+      <p>
+        THE CLINIC<br>
+        58 Boulevard Émile Augier<br>
+        75116 Paris
+      </p>
+    </footer>
+
+    <p class="field">
+      <span>Date :</span> [documentDate]
+    </p>
+    <p>
+      [interventionDescription]
+    </p>
+
+    <div class="field">
+      <p>
+        <span>Nom :</span> [patientLastName] &nbsp;&nbsp;&nbsp;&nbsp;
+        <span>Prénom :</span> [patientFirstName]
+      </p>
+      <p>
+        <span>Date de Naissance :</span> [patientBirthDate]
+      </p>
+      <p>
+        <span>Adresse :</span> [patientAddress]
+      </p>
+    </div>
+
+    <div class="field">
+      <p>
+        <span>Dénomination des actes :</span> [interventionDescription]
+      </p>
+      <p>
+        <span>Technique utilisée :</span> FUE Punch Hybrid
+      </p>
+      <p>
+        <span>Honoraires Dr MONTONERI :</span> [doctorFee] TTC
+      </p>
+      <p>
+        <span>Honoraires Anesthésiste :</span> [anesthetistFee] TTC
+      </p>
+      <p>
+        <span>Frais Infirmières :</span> [nurseFee]
+      </p>
+      <p>
+        <span>Frais Technique :</span> [technicalFee]
+      </p>
+    </div>
+
+    <p class="field">
+      <span>TOTAL A REGLER TTC :</span> [totalAmount]
+    </p>
+    <p class="field">
+      <span>Date d'intervention :</span> [interventionDate]
+    </p>
+
+    <div class="signature">
+      <p>
+        <span>Signature de :</span> [patientLastName] [patientFirstName]
+      </p>
+      <p>
+        A remplir et signer par le Patient le jour de l'intervention « devis accepté pour la somme de [totalAmount] »
+      </p>
+    </div>
+  </div>
+</body>
+</html> 

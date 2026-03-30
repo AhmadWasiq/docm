@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Facture Traitement PRP</title>
+    <style>
+        body { font-family: sans-serif; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        .total { font-weight: bold; }
+        .clinic-info p { margin: 2px 0; } /* Reduce spacing for clinic info */
+    </style>
+</head>
+<body>
+    <h1>Facture Traitement PRP</h1>
+    
+    <!-- Clinic Info Block -->
+    <div class="clinic-info">
+        <p><strong>[clinic_name]</strong></p>
+        <p>Dr. [doctor_name] - [doctor_title]</p>
+        <p>[clinic_address]</p>
+        <p>Tel: [clinic_phone] | Email: [clinic_email]</p>
+        <p>Web: [clinic_website]</p>
+    </div>
+    <hr>
+
+    <p>Numéro de Facture: [invoiceNumber]</p>
+    <p>Date: [documentDate]</p>
+    <hr>
+    <p><strong>Patient:</strong></p>
+    <p>[patientFirstName] [patientLastName]</p>
+    <p>[patientAddress]</p>
+    <hr>
+
+    <h2>Détails de la prestation</h2>
+    <p>Date de la séance: [interventionDate]</p>
+    <p>Description: Traitement PRP</p>
+
+    <h2>Montants facturés</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Montant</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Traitement PRP (Séance du [interventionDate])</td>
+                <td>[prpSessionFee]</td>
+            </tr>
+            <tr class="total">
+                <td>Total à payer</td>
+                <td>[totalAmount]</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>Merci de régler cette facture avant le: [dueDate]</p>
+</body>
+</html> 

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Facture</title>
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            color: #333;
+            line-height: 1.5;
+            font-size: 12px;
+        }
+        .invoice-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            border: 1px solid #ddd;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+        /* Header styling */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .clinic-info {
+            width: 50%;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .clinic-text-details {
+            font-size: 11px;
+            line-height: 1.4;
+        }
+        .clinic-text-details h2 {
+            font-size: 16px;
+            margin: 0 0 8px 0;
+            color: #333;
+        }
+        .logo {
+            max-width: 120px;
+            max-height: 50px;
+            object-fit: contain;
+        }
+        .invoice-title {
+            text-align: right;
+            width: 50%;
+        }
+        .invoice-title h1 {
+            font-size: 28px;
+            margin: 0 0 15px 0;
+            color: #000;
+            font-weight: 700;
+        }
+        .invoice-title p {
+            margin: 3px 0;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .invoice-title strong {
+            font-weight: 600;
+            display: inline-block;
+            min-width: 100px;
+        }
+        .clinic-info p, .billing-info p {
+            margin: 3px 0;
+        }
+        /* Client section */
+        .billing-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+        .billing-info h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        .billing-info p {
+            margin: 3px 0;
+        }
+        /* Operation type */
+        .operation-type {
+            margin-bottom: 20px;
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        /* Items table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th {
+            text-align: left;
+            padding: 12px;
+            background-color: #f5f5f5;
+            border-bottom: 2px solid #ddd;
+            font-weight: 600;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .description {
+            text-align: left;
+        }
+        .quantity, .unit-price, .tax-rate, .total {
+            text-align: right;
+        }
+        /* Totals section */
+        .totals {
+            width: 40%;
+            margin-left: auto;
+            margin-bottom: 30px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            padding: 15px;
+            background-color: #fafafa;
+        }
+        .totals table {
+            width: 100%;
+            margin: 0;
+        }
+        .totals td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .totals tr:last-child td {
+            border-bottom: none;
+            padding-top: 12px;
+            font-size: 14px;
+        }
+        .text-right {
+            text-align: right;
+        }
+        /* Payment terms */
+        .payment-terms {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .payment-terms h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        /* Notes and bank details */
+        .info-boxes {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .notes {
+            flex: 1;
+            margin-right: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #ddd;
+            min-width: 250px;
+        }
+        .bank-account {
+            flex: 1;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #2a7cc7;
+            min-width: 250px;
+        }
+        .notes h3, .bank-account h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #777;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <!-- Header: Provider + Invoice Meta Info -->
+        <div class="header">
+            <div class="clinic-info">
+                {{#if logo_url}}
+                <img src="{{logo_url}}" alt="Logo" class="logo">
+                {{/if}}
+                <div class="clinic-text-details">
+                    <h2>{{clinic_name}}</h2>
+                    <p>Dr. {{doctor_name}}</p>
+                    <p>{{clinic_address}}</p>
+                    <p>Tél: {{clinic_phone}}</p>
+                    <p>Email: {{clinic_email}}</p>
+                    <p>Web: {{clinic_website}}</p>
+                    {{#if siret_number}}
+                    <p>SIRET: {{siret_number}}</p>
+                    {{/if}}
+                    {{#if rpps_number}}
+                    <p>RPPS: {{rpps_number}}</p>
+                    {{/if}}
+                    {{#if vat_number}}
+                    <p>N° TVA: {{vat_number}}</p>
+                    {{/if}}
+                </div>
+            </div>
+            <div class="invoice-title">
+                <h1>FACTURE</h1>
+                <p><strong>N° Facture:</strong> {{invoice_number}}</p>
+                <p><strong>Date:</strong> {{issue_date}}</p>
+                <p><strong>Date d'échéance:</strong> {{due_date}}</p>
+                {{#if delivery_date}}
+                <p><strong>Date prestation:</strong> {{delivery_date}}</p>
+                {{/if}}
+            </div>
+        </div>
+
+        <!-- Client ("Facturé à") Section -->
+        <div class="billing-section">
+            <div class="billing-info">
+                <h3>Facturé à:</h3>
+                <p><strong>{{patient_name}}</strong></p>
+                <p>{{patient_address}}</p>
+                <p>Email: {{patient_email}}</p>
+            </div>
+        </div>
+
+        <!-- Operation Type (if present) -->
+        {{#if operation_type}}
+        <div class="operation-type">
+            Type d'actes: {{operation_type}}
+        </div>
+        {{/if}}
+
+        <!-- Items Table -->
+        <table>
+            <thead>
+                <tr>
+                    <th class="description">Description</th>
+                    <th class="quantity">Quantité</th>
+                    <th class="unit-price">Prix unitaire (TTC)</th>
+                    <th class="tax-rate">TVA (%)</th>
+                    <th class="total">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{items}}
+            </tbody>
+        </table>
+
+        <!-- Totals Block -->
+        <div class="totals">
+            <table>
+                <tr>
+                    <td>Net à payer (HT):</td>
+                    <td class="text-right">{{subtotal}}</td>
+                </tr>
+                <tr>
+                    <td>TVA ({{tax_rate}}%):</td>
+                    <td class="text-right">{{tax_amount}}</td>
+                </tr>
+                <tr>
+                    <td><strong>Total TTC:</strong></td>
+                    <td class="text-right"><strong>{{total_amount}}</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Payment Conditions -->
+        <div class="payment-terms">
+            <h3>Conditions de paiement</h3>
+            <p>{{payment_terms}}</p>
+            <p>Merci pour votre confiance. Nous vous prions de régler cette facture avant la date d'échéance indiquée.</p>
+        </div>
+
+        <!-- Notes & Bank Details -->
+        <div class="info-boxes">
+            {{#if notes}}
+            <div class="notes">
+                <h3>Notes</h3>
+                <p>{{notes}}</p>
+            </div>
+            {{/if}}
+
+            {{#if bank_account}}
+            <div class="bank-account">
+                <h3>Sur ce compte</h3>
+                <p>{{bank_account}}</p>
+            </div>
+            {{/if}}
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            {{footer_text}}
+        </div>
+    </div>
+</body>
+</html> 

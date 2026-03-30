@@ -1,0 +1,63 @@
+# dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# Secrets - ADD THESE!
+# IMPORTANT: If client_secret files were already committed, remove them from history!
+client_secret_*.json
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Supabase
+supabase/.temp/
+supabase/functions/**/.npmrc
+
+# Node
+# node_modules/ covers all directories at any depth
+
+# Deno
+# Add Deno specific ignores if needed
+
+# Editor specific
+.cursor/
+
+# Build artifacts
+/dist
+# /build is redundant, covered by #production
+
+# Logs
+*.log
+
+# OS generated files
+Thumbs.db 

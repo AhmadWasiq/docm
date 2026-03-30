@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Devis Concernant Un Acte Médical - A4</title>
+  <style>
+    /* Set A4 page size and margin for printing */
+    @page {
+      size: A4;
+      margin: 20mm;
+    }
+    /* Base styling */
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #000;
+      margin: 0;
+      padding: 20mm; /* matches the @page margin for on-screen viewing */
+      box-sizing: border-box;
+    }
+    .document {
+      max-width: 210mm;
+      margin: 0 auto;
+    }
+    /* Header & Footer styling */
+    .header, .footer {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .header table, .footer table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .header td, .footer td {
+      vertical-align: top;
+      padding: 0;
+    }
+    /* Main Title */
+    h1 {
+      text-align: center;
+      font-size: 18px;
+      margin: 20px 0 8px 0;
+      text-transform: uppercase;
+      font-weight: normal;
+    }
+    /* Subtitle (italics) */
+    .subtitle {
+      text-align: center;
+      font-style: italic;
+      margin: 0 0 20px 0;
+    }
+    /* Section Titles (like "1. NATURE DE L'INTERVENTION") */
+    .section-title {
+      font-weight: bold;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+    /* Footer text */
+    .footer-text {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 30px;
+    }
+    /* Preformatted blocks to preserve manual spacing if needed */
+    .preformatted {
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="document">
+    <!-- Header -->
+    <div class="header">
+      <table>
+        <tr>
+          <!-- Left Column: Address -->
+          <td style="text-align: left;">
+            58 Boulevard Émile Augier<br>
+            75116 Paris
+          </td>
+          <!-- Right Column: Contact Info -->
+          <td style="text-align: right;">
+            01 53 700 800<br>
+            contact@the-clinic.fr
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- Title and Subtitle -->
+    <h1>DEVIS CONCERNANT UN ACTE MÉDICAL</h1>
+    <div class="subtitle">
+      (établi conformément à l'arrêté du 17/10/1996 et du 15/04/1997 relatif à la publicité des prix) <br>
+      Ce devis est valable 3 mois
+    </div>
+
+    <!-- Date -->
+    <p><strong>Date :</strong> [documentDate]</p>
+
+    <!-- Section: 1. Nature de l'intervention -->
+    <p class="section-title">1. NATURE DE L'INTERVENTION</p>
+    <p>[interventionDescription]</p>
+
+    <!-- Section: 2. Au bénéfice de -->
+    <p class="section-title">2. AU BENEFICE DE</p>
+    <p>
+      <strong>Nom :</strong> [patientLastName] &emsp;
+      <strong>Prénom :</strong> [patientFirstName]
+    </p>
+    <p><strong>Date de Naissance :</strong> [patientBirthDate]</p>
+    <p><strong>Adresse :</strong> [patientAddress]</p>
+
+    <!-- Section: 3. Pour THE CLINIC -->
+    <p class="section-title">3. POUR THE CLINIC</p>
+
+    <!-- Section: 4. La greffe de cheveux -->
+    <p class="section-title">4. LA GREFFE DE CHEVEUX</p>
+    <p>
+      sera réalisée par le Docteur MONTONERI Sébastiano et son équipe inscrits au 
+      Conseil Départemental de l'ordre des Médecins, sous le numéro 75 / 1939190, 
+      et dont la responsabilité professionnelle est garantie par une assurance.
+    </p>
+
+    <!-- Section: 5. Cout des prestations -->
+    <p class="section-title">5. COUT DES PRESTATIONS</p>
+    <p>
+      <strong>Dénomination des actes :</strong> [interventionDescription]<br>
+      <strong>Technique utilisée :</strong> FUE Punch Hybrid<br>
+      <strong>Honoraires Dr MONTONERI :</strong> [doctorFee] TTC<br>
+      <strong>Honoraires Anesthésiste :</strong> [anesthetistFee] TTC<br>
+      <strong>Frais Infirmières :</strong> [nurseFee]<br>
+      <strong>Frais Technique :</strong> [technicalFee]
+    </p>
+
+    <p><strong>TOTAL A REGLER TTC :</strong> [totalAmount]</p>
+    <p><strong>Date d'intervention :</strong> [interventionDate]</p>
+
+    <!-- Acceptance statement -->
+    <p>J'ai bien reçu le présent devis. "devis reçu avant acceptation de la prestation".</p>
+
+    <!-- Signature -->
+    <p><strong>Signature de [patientLastName] [patientFirstName]</strong></p>
+    <p>
+      A remplir et signer par le Patient jour de l'intervention 
+      « devis accepté pour la somme de [totalAmount] »
+    </p>
+
+    <!-- Footer -->
+    <div class="footer-text">
+      THE CLINIC 58 Boulevard Émile Augier 75116 Paris
+    </div>
+  </div>
+</body>
+</html>
